@@ -4619,5 +4619,81 @@ initApp();
   place(); setInterval(place,700); addEventListener('resize',place);
 })();
 </script>
+
+<style id="wt-ice-style">
+/* ===== MUZ QOPLAGAN QURILMA (qidiruvda topilganda) ===== */
+.wt-ice{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:inherit;overflow:hidden;
+  -webkit-backdrop-filter:blur(3.5px) saturate(1.2);backdrop-filter:blur(3.5px) saturate(1.2);
+  background:linear-gradient(135deg,rgba(236,248,255,.92),rgba(172,212,250,.86) 42%,rgba(226,242,255,.92) 68%,rgba(150,200,248,.88));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 24px rgba(110,170,240,.6);
+  animation:wtIceIn .5s ease both;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wt-ice::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 18% 28%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 72% 70%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 88% 24%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 82%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 42%,transparent 54%)}
+.wt-ice-msg{position:relative;padding:0 14px;text-align:center;font-weight:800;font-size:15px;line-height:1.25;color:#1b4b8f;text-shadow:0 1px 0 rgba(255,255,255,.85);animation:wtPulse 1.5s ease-in-out infinite}
+.wt-ice-cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wt-ice-cracks g{opacity:0;transition:opacity .15s}
+.wt-ice[data-l="1"] .c1,.wt-ice[data-l="2"] .c1,.wt-ice[data-l="2"] .c2{opacity:1}
+.wt-ice.hit{animation:wtShake .28s}
+.wt-ice.gone{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;animation:none}
+.wt-ice.gone::before,.wt-ice.gone .wt-ice-msg,.wt-ice.gone .wt-ice-cracks{display:none}
+.wt-shard{position:absolute;background:linear-gradient(135deg,rgba(240,250,255,.95),rgba(150,200,248,.9));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+@keyframes wtIceIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes wtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes wtShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,1px)}}
+@media (prefers-reduced-motion:reduce){.wt-ice,.wt-ice-msg,.wt-ice.hit{animation:none}}
+</style>
+<script id="wt-ice-script">
+(function(){
+  var res=document.getElementById('skladResults'), inp=document.getElementById('skladSearch');
+  if(!res||!inp) return;
+  var broken={}, MSG=['\u2744\uFE0F Muz qoplagan! Bosib sindiring','Yorilyapti\u2026 yana bosing!','Oz qoldi! Yana bir bosing'];
+  var cracks='<svg class="wt-ice-cracks" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'+
+    '<g class="c1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20L44 12L46 4L42 0M50 20L58 14L62 6M50 20L40 26L30 24L24 30" stroke="#4f86cc" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7"/><path d="M50 20L44 12L46 4L42 0M50 20L58 14L62 6M50 20L40 26L30 24L24 30" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/></g>'+
+    '<g class="c2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20L60 26L70 24L78 32L84 40M50 20L52 30L48 36L50 40M50 20L72 14L82 8L90 10M44 12L32 10L24 4M30 24L18 20L8 22" stroke="#4f86cc" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7"/><path d="M50 20L60 26L70 24L78 32L84 40M50 20L52 30L48 36L50 40M50 20L72 14L82 8L90 10M44 12L32 10L24 4M30 24L18 20L8 22" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/></g></svg>';
+  function vib(n){ try{ navigator.vibrate && navigator.vibrate(n); }catch(e){} }
+  function shatter(c, t, sn){
+    c.classList.add('gone'); c.innerHTML=''; broken[sn]=1; vib([30,20,40]);
+    var cols=7, rows=3, w=100/cols, h=100/rows, still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for(var i=0;i<cols;i++) for(var j=0;j<rows;j++){
+      var d=document.createElement('div'); d.className='wt-shard';
+      d.style.cssText='left:'+(i*w)+'%;top:'+(j*h)+'%;width:'+w+'%;height:'+h+'%;clip-path:polygon('+(Math.random()*30)+'% 0,100% '+(Math.random()*30)+'%,'+(70+Math.random()*30)+'% 100%,0 '+(70+Math.random()*30)+'%)';
+      c.appendChild(d);
+      if(d.animate && !still){
+        var dx=(i-(cols-1)/2)*(10+Math.random()*14), dy=40+Math.random()*70, r=(Math.random()-.5)*160;
+        d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+r+'deg)',opacity:0}],{duration:620+Math.random()*260,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
+      }
+    }
+    setTimeout(function(){ if(c.parentNode) c.remove(); }, still?50:950);
+  }
+  function cover(t, sn){
+    var c=document.createElement('div'); c.className='wt-ice'; c.setAttribute('role','button'); c.setAttribute('aria-label','Muzni sindirish'); c.dataset.l='0';
+    c.innerHTML=cracks+'<div class="wt-ice-msg">'+MSG[0]+'</div>';
+    var n=0;
+    c.addEventListener('click', function(e){
+      e.stopPropagation(); e.preventDefault();
+      if(c.classList.contains('gone')) return;
+      n++;
+      if(n>=3){ shatter(c,t,sn); return; }
+      c.dataset.l=String(n); c.querySelector('.wt-ice-msg').textContent=MSG[n]; vib(12);
+      c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
+    }, true);
+    t.appendChild(c);
+  }
+  function apply(){
+    if(inp.value.trim().length<2){ broken={}; return; }
+    var ts=res.querySelectorAll('.ticket');
+    for(var i=0;i<ts.length;i++){
+      var t=ts[i]; if(t.querySelector('.wt-ice')) continue;
+      if(!t.querySelector('[onclick^="openOlish"]')) continue;
+      var ce=t.querySelector('.ticket-code'), sn=ce?ce.textContent.trim():'';
+      if(!sn||broken[sn]) continue;
+      cover(t,sn);
+    }
+  }
+  new MutationObserver(apply).observe(res,{childList:true});
+  inp.addEventListener('input', function(){ if(inp.value.trim().length<2) broken={}; });
+  apply();
+})();
+</script>
 </body>
 </html>
