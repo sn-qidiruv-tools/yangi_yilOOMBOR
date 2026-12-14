@@ -4641,11 +4641,21 @@ initApp();
 @keyframes wtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes wtShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,1px)}}
 @media (prefers-reduced-motion:reduce){.wt-ice,.wt-ice-msg,.wt-ice.hit{animation:none}}
+
+.wt-ice.rare{background:linear-gradient(135deg,rgba(255,246,214,.93),rgba(255,205,230,.85) 32%,rgba(190,225,255,.88) 62%,rgba(255,236,170,.93));box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),inset 0 0 28px rgba(255,190,90,.65),0 0 14px rgba(255,200,90,.55)}
+.wt-ice.rare .wt-ice-msg{color:#8a4b00}
+.wt-ice.rare::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:wtShine 2.2s ease-in-out infinite}
+.wt-ice.rare .wt-ice-cracks path[stroke="#4f86cc"]{stroke:#c47a00}
+.wt-ice.rare~*,.wt-ice.rare .wt-shard{}
+.wt-ice.gone .wt-shard{background:linear-gradient(135deg,#fff6d6,#ffc766)}
+@keyframes wtShine{0%{left:-45%}60%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.wt-ice.rare::after{animation:none;display:none}}
 </style>
 <script id="wt-ice-script">
 (function(){
   var res=document.getElementById('skladResults'), inp=document.getElementById('skladSearch');
   if(!res||!inp) return;
+  var RMSG=['\u2728 Noyob muz! 5 marta bosing','4 marta qoldi!','3 marta qoldi!','Yana 2 marta!','Oxirgi zarba! \uD83D\uDCA5'];
   var broken={}, MSG=['\u2744\uFE0F Muz qoplagan! Bosib sindiring','Yorilyapti\u2026 yana bosing!','Oz qoldi! Yana bir bosing'];
   var cracks='<svg class="wt-ice-cracks" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'+
     '<g class="c1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20L44 12L46 4L42 0M50 20L58 14L62 6M50 20L40 26L30 24L24 30" stroke="#4f86cc" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7"/><path d="M50 20L44 12L46 4L42 0M50 20L58 14L62 6M50 20L40 26L30 24L24 30" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/></g>'+
@@ -4666,15 +4676,15 @@ initApp();
     setTimeout(function(){ if(c.parentNode) c.remove(); }, still?50:950);
   }
   function cover(t, sn){
-    var c=document.createElement('div'); c.className='wt-ice'; c.setAttribute('role','button'); c.setAttribute('aria-label','Muzni sindirish'); c.dataset.l='0';
-    c.innerHTML=cracks+'<div class="wt-ice-msg">'+MSG[0]+'</div>';
+    var c=document.createElement('div'); var rare=Math.random()<0.12, need=rare?5:3; c.className='wt-ice'+(rare?' rare':''); c.setAttribute('role','button'); c.setAttribute('aria-label','Muzni sindirish'); c.dataset.l='0';
+    c.innerHTML=cracks+'<div class="wt-ice-msg">'+(rare?RMSG[0]:MSG[0])+'</div>';
     var n=0;
     c.addEventListener('click', function(e){
       e.stopPropagation(); e.preventDefault();
       if(c.classList.contains('gone')) return;
       n++;
-      if(n>=3){ shatter(c,t,sn); return; }
-      c.dataset.l=String(n); c.querySelector('.wt-ice-msg').textContent=MSG[n]; vib(12);
+      if(n>=need){ shatter(c,t,sn); return; }
+      c.dataset.l=String(rare?(n<3?1:2):n); c.querySelector('.wt-ice-msg').textContent=rare?RMSG[n]:MSG[n]; vib(12);
       c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
     }, true);
     t.appendChild(c);
