@@ -4539,24 +4539,58 @@ initApp();
 </script>
 
 <style id="ny-style">
-/* ===== YANGI YIL BEZAGI (o'chirish: shu blokni va pastdagi #ny-script ni olib tashlang) ===== */
-:root{--ny-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 25C8 9 18 3 28 8c-3 3-3 9 1 17z' fill='%23d62839'/%3E%3Cpath d='M9 25C11 15 16 10 22 9c-4 3-6 8-6 16z' fill='%23f0505f' opacity='.6'/%3E%3Crect x='2' y='22.5' width='31' height='7.5' rx='3.75' fill='%23ffffff'/%3E%3Ccircle cx='29.5' cy='7.5' r='4.3' fill='%23ffffff'/%3E%3C/svg%3E")}
-#nyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}
-#nyGarland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:26px;pointer-events:none;z-index:9991;overflow:hidden}
+/* ===== YANGI YIL BEZAGI (o'chirish: #ny-style va #ny-script bloklarini olib tashlang) ===== */
+:root{--nyh1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 25C8 9 18 3 28 8c-3 3-3 9 1 17z' fill='%23d62839'/%3E%3Cpath d='M9 25C11 15 16 10 22 9c-4 3-6 8-6 16z' fill='%23ff6b78' opacity='.65'/%3E%3Crect x='2' y='22.5' width='31' height='7.5' rx='3.75' fill='%23ffffff'/%3E%3Ccircle cx='29.5' cy='7.5' r='4.3' fill='%23ffffff'/%3E%3C/svg%3E");--nyh2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 25C8 9 18 3 28 8c-3 3-3 9 1 17z' fill='%232b6fd6'/%3E%3Cpath d='M9 25C11 15 16 10 22 9c-4 3-6 8-6 16z' fill='%236fa3f5' opacity='.65'/%3E%3Crect x='2' y='22.5' width='31' height='7.5' rx='3.75' fill='%23ffffff'/%3E%3Ccircle cx='29.5' cy='7.5' r='4.3' fill='%23cfe6ff'/%3E%3C/svg%3E");--nyh3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 25C8 9 18 3 28 8c-3 3-3 9 1 17z' fill='%231f9d55'/%3E%3Cpath d='M9 25C11 15 16 10 22 9c-4 3-6 8-6 16z' fill='%235fd78f' opacity='.65'/%3E%3Crect x='2' y='22.5' width='31' height='7.5' rx='3.75' fill='%23fff7d6'/%3E%3Ccircle cx='29.5' cy='7.5' r='4.3' fill='%23ffd23f'/%3E%3C/svg%3E")}
+#nyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10000}
+#nyGarland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:26px;pointer-events:none;z-index:10001;overflow:hidden}
 #nyGarland svg{position:absolute;left:0;top:0;display:block}
 #nyGarland i{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 45% 45%;animation:nyTwinkle 1.8s ease-in-out infinite}
 #nyGarland i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;background:#47524a;border-radius:1px}
 @keyframes nyTwinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
-.btn:not(.btn-secondary):not(.btn-logout)::before{content:"";position:absolute;left:8px;top:-6px;width:30px;height:27px;background:var(--ny-hat) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
-.big-btn.primary{position:relative}
-.big-btn.primary::before{content:"";position:absolute;left:10px;top:-13px;width:30px;height:27px;background:var(--ny-hat) center/contain no-repeat;transform:rotate(-12deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
-.fab::before{content:"";position:absolute;right:-8px;top:-16px;width:36px;height:32px;background:var(--ny-hat) center/contain no-repeat;transform:scaleX(-1) rotate(-10deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+/* qalpoqchalar */
+.btn::before,.pill-btn::before,.nav-btn::before,.big-btn::before,.duration-btn::before,.filter-btn::before,.seg-btn::before,.bar-btn::before,.icon-btn::before,.fab::before{content:"";position:absolute;pointer-events:none;z-index:2;background:var(--nyh1) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+.btn::before{left:8px;top:-6px;width:30px;height:27px;transform:rotate(-14deg)}
+.btn.btn-secondary::before,.btn:nth-child(3n+2)::before{background-image:var(--nyh2)}
+.btn.btn-logout::before,.btn:nth-child(3n+3)::before{background-image:var(--nyh3)}
+.btn:nth-child(4n+3)::before{left:auto;right:8px;transform:scaleX(-1) rotate(-14deg)}
+.pill-btn::before{left:3px;top:-5px;width:22px;height:20px;transform:rotate(-14deg)}
+.pill-btn:nth-child(3n+2)::before{background-image:var(--nyh2)}
+.pill-btn:nth-child(3n+3)::before{background-image:var(--nyh3)}
+.nav-btn::before{left:2px;top:-3px;width:17px;height:15px;transform:rotate(-14deg)}
+.nav-btn:nth-child(3n+2)::before{background-image:var(--nyh2)}
+.nav-btn:nth-child(3n+3)::before{background-image:var(--nyh3)}
+.big-btn{position:relative}
+.big-btn::before{left:10px;top:-13px;width:30px;height:27px;transform:rotate(-12deg)}
+.big-btn.ghost::before{background-image:var(--nyh3)}
+.big-btn.neutral::before,.big-btn.outline::before{background-image:var(--nyh2)}
+.duration-btn::before,.filter-btn::before,.seg-btn::before,.bar-btn::before,.icon-btn::before{left:-4px;top:-10px;width:21px;height:19px;transform:rotate(-16deg)}
+.duration-btn:nth-child(2n)::before,.filter-btn:nth-child(2n)::before,.seg-btn:nth-child(2n)::before,.bar-btn:nth-child(2n)::before,.icon-btn:nth-child(2n)::before{background-image:var(--nyh2)}
+.duration-btn,.filter-btn{position:relative}
+.fab::before{right:-8px;top:-16px;width:36px;height:32px;transform:scaleX(-1) rotate(-10deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .top-bar-logo{position:relative}
-.top-bar-logo::before{content:"";position:absolute;left:-7px;top:-10px;width:26px;height:23px;background:var(--ny-hat) center/contain no-repeat;transform:rotate(-16deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.top-bar-logo::before{content:"";position:absolute;left:-7px;top:-10px;width:26px;height:23px;background:var(--nyh1) center/contain no-repeat;transform:rotate(-16deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .login-brand{position:relative}
-.login-brand::before{content:"";position:absolute;left:calc(50% - 98px);top:-16px;width:44px;height:40px;background:var(--ny-hat) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.login-brand::before{content:"";position:absolute;left:calc(50% - 98px);top:-16px;width:44px;height:40px;background:var(--nyh1) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.splash-logo::before{content:"";position:absolute;left:-14px;top:-40px;width:72px;height:64px;background:var(--nyh1) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+/* qorli kartochkalar */
+.ticket::after{content:"";position:absolute;left:0;right:0;top:0;height:11px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12' viewBox='0 0 44 12'%3E%3Cpath d='M0 0H44V4Q39 11 33 5Q28 10 22 4Q16 11 11 5Q5 9 0 4Z' fill='%23ffffff' stroke='%23b9d0f3' stroke-width='1'/%3E%3C/svg%3E") repeat-x left top/44px 12px;filter:drop-shadow(0 1px 1px rgba(60,100,170,.25))}
+/* matnlar */
 .login-foot::after{content:"\1F384  Yangi yil muborak!";display:block;margin-top:5px;font-weight:600;opacity:.9}
-@media (prefers-reduced-motion:reduce){#nyGarland i{animation:none}}
+.splash-sub::after{content:"\1F384  Yangi yil bilan!";display:block;margin-top:6px;letter-spacing:.06em;text-transform:none;font-size:13px}
+.top-bar-title::after{content:" \1F384"}
+.login-title::after,.modal h2::after{content:" \2744\FE0F";font-size:.75em;color:#7fb0ff}
+.loading-text::after{content:" \2744\FE0F"}
+/* qor bobo shanasi */
+.ny-sleigh{position:absolute;left:100%;top:calc(env(safe-area-inset-top,0px) + 2px);width:190px;pointer-events:none;z-index:3;animation:nyFly 24s linear 1.2s infinite both}
+.ny-sleigh svg{display:block;width:100%;height:auto;animation:nyBob 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+#splash .ny-sleigh{top:16%;z-index:5;width:min(260px,60vw)}
+@keyframes nyFly{0%{transform:translateX(0)}42%,100%{transform:translateX(calc(-100vw - 260px))}}
+@keyframes nyBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.ny-sleigh .sp{animation:nyTwinkle 1s ease-in-out infinite}
+.ny-sleigh .sp:nth-child(2n){animation-delay:.35s}
+/* qor uyumi (pastki bar ustida) */
+#nyDrift{position:fixed;height:16px;pointer-events:none;z-index:31;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cpath d='M0 16V9Q9 1 18 8Q27 14 36 7Q45 0 54 8Q63 14 72 8V16Z' fill='%23ffffff' stroke='%23b9d0f3' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x left bottom/72px 16px;filter:drop-shadow(0 -1px 2px rgba(60,100,170,.2));display:none}
+@media (prefers-reduced-motion:reduce){#nyGarland i,.ny-sleigh,.ny-sleigh svg,.ny-sleigh .sp{animation:none}.ny-sleigh{display:none}}
 </style>
 <script id="ny-script">
 (function(){
@@ -4564,44 +4598,60 @@ initApp();
   if(!NY_ON) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DPR = Math.min(window.devicePixelRatio||1, 2);
+  var root = document.documentElement;
 
-  /* ---- Qor ---- */
+  /* ---- Qor parchalari (6 qirrali) ---- */
+  function sprite(s, col){
+    var c = document.createElement('canvas'); c.width = c.height = Math.ceil(s*DPR); var x = c.getContext('2d');
+    x.scale(DPR,DPR); x.translate(s/2,s/2); var r = s/2-1;
+    x.lineCap = 'round'; x.strokeStyle = col; x.lineWidth = Math.max(1.1, s/9);
+    x.shadowColor = col==='#5d8fe0' ? 'rgba(255,255,255,.95)' : 'rgba(120,170,255,.6)'; x.shadowBlur = 2;
+    for(var i=0;i<6;i++){
+      x.save(); x.rotate(i*Math.PI/3);
+      x.beginPath(); x.moveTo(0,0); x.lineTo(0,-r);
+      [.55,.8].forEach(function(p,k){ var y=-r*p, l=r*(k?.22:.3);
+        x.moveTo(0,y); x.lineTo(-l,y-l*.85); x.moveTo(0,y); x.lineTo(l,y-l*.85); });
+      x.stroke(); x.restore();
+    }
+    return c;
+  }
+  var sizes = [9,12,15,18,22,26], light = [], dark = [];
+  sizes.forEach(function(s){ light.push(sprite(s,'#5d8fe0')); dark.push(sprite(s,'#e6f1ff')); });
   var cv = document.createElement('canvas'); cv.id='nyCanvas'; cv.setAttribute('aria-hidden','true');
   document.body.appendChild(cv);
   var ctx = cv.getContext('2d'), W=0, H=0, flakes=[];
   function mk(randY){
-    var r = 1 + Math.random()*2.8;
-    return {x:Math.random()*W, y:randY?Math.random()*H:-8, r:r, vy:.35+r*.28, ph:Math.random()*6.28, amp:.3+Math.random()*.7, sp:.4+Math.random()*.8};
+    var k = Math.floor(Math.random()*sizes.length), s = sizes[k];
+    return {k:k, x:Math.random()*W, y:randY?Math.random()*H:-s, s:s, vy:.3+s*.028, ph:Math.random()*6.28, amp:.25+Math.random()*.6, sp:.4+Math.random()*.7, a:Math.random()*6.28, va:(Math.random()-.5)*.03};
   }
   function size(){
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n = Math.max(30, Math.min(85, Math.round(W*H/24000)));
-    if((navigator.hardwareConcurrency||4) <= 2) n = Math.round(n*.55);
+    var n = Math.max(22, Math.min(50, Math.round(W*H/30000)));
+    if((navigator.hardwareConcurrency||4) <= 2) n = Math.round(n*.6);
     while(flakes.length<n) flakes.push(mk(true));
     flakes.length = n;
   }
   function draw(){
     ctx.clearRect(0,0,W,H);
-    ctx.lineWidth = .7;
+    var set = root.getAttribute('data-theme')==='dark' ? dark : light;
     for(var i=0;i<flakes.length;i++){
-      var f = flakes[i];
-      ctx.globalAlpha = .55 + f.r*.12;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-      ctx.fillStyle = '#ffffff'; ctx.fill();
-      ctx.strokeStyle = 'rgba(95,135,205,.45)'; ctx.stroke();
+      var f = flakes[i], img = set[f.k];
+      ctx.globalAlpha = .75 + f.s*.01;
+      ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.a);
+      ctx.drawImage(img, -f.s/2, -f.s/2, f.s, f.s); ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
   var last = 0;
   function tick(t){
     var dt = Math.min((t-last)||16, 50)/16.67; last = t;
-    var wind = Math.sin(t/4000)*.35;
+    var wind = Math.sin(t/4000)*.3;
     for(var i=0;i<flakes.length;i++){
       var f = flakes[i];
-      f.y += f.vy*dt;
+      f.y += f.vy*dt; f.a += f.va*dt;
       f.x += (Math.sin(t/1000*f.sp + f.ph)*f.amp + wind)*dt*.6;
-      if(f.y > H+8 || f.x < -12 || f.x > W+12){ var g = mk(false); g.x = Math.random()*W; flakes[i] = g; }
+      if(f.y > H+f.s || f.x < -30 || f.x > W+30){ var g = mk(false); g.x = Math.random()*W; flakes[i] = g; }
     }
     draw(); requestAnimationFrame(tick);
   }
@@ -4609,7 +4659,7 @@ initApp();
   window.addEventListener('resize', function(){ size(); if(reduce) draw(); });
   if(reduce){ draw(); } else { requestAnimationFrame(tick); }
 
-  /* ---- Gulchambar (chiroqlar) ---- */
+  /* ---- Gulchambar ---- */
   var gl = document.createElement('div'); gl.id='nyGarland'; gl.setAttribute('aria-hidden','true');
   document.body.appendChild(gl);
   var colors = ['#ff4d5e','#ffc83d','#3ddc84','#4da3ff'];
@@ -4628,6 +4678,60 @@ initApp();
   }
   garland();
   window.addEventListener('resize', garland);
+
+  /* ---- Qor bobo shanasi (yuqori bar va yuklanish oynasida) ---- */
+  function rd(ox,oy,nose){
+    return '<g transform="translate('+ox+','+oy+')">'+
+      '<path d="M58 62L84 80M50 66L72 92" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M24 64L2 80M30 66L10 90" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="42" cy="58" rx="27" ry="13" fill="#8a5a2e"/><ellipse cx="42" cy="65" rx="18" ry="5" fill="#c79a66" opacity=".6"/>'+
+      '<path d="M62 52q9-3 12-11" stroke="#8a5a2e" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<path d="M22 52Q10 42 13 30L25 34Q29 44 34 50Z" fill="#8a5a2e"/>'+
+      '<ellipse cx="9" cy="29" rx="10" ry="7" fill="#8a5a2e" transform="rotate(-22 9 29)"/>'+
+      '<circle cx="9" cy="26" r="1.4" fill="#222"/>'+
+      '<circle cx="0" cy="33" r="3.4" fill="'+(nose?'#ff2d3d':'#3a2410')+'"/>'+
+      (nose?'<circle cx="0" cy="33" r="6" fill="#ff2d3d" opacity=".3"/>':'')+
+      '<path d="M10 22L6 8M6 8L1 5M6 8L9 3M15 22L19 8M19 8L24 6M19 8L18 2" stroke="#e0c08e" stroke-width="2.2" stroke-linecap="round" fill="none"/>'+
+      '</g>';
+  }
+  var sleighSVG =
+   '<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">'+
+   rd(0,10,true)+rd(96,18,false)+
+   '<path d="M60 76L124 82M160 86L200 84" stroke="#e8c547" stroke-width="1.8" fill="none"/>'+
+   '<circle cx="82" cy="80" r="2.2" fill="#ffd23f"/><circle cx="180" cy="86" r="2.2" fill="#ffd23f"/>'+
+   '<g transform="translate(190,0)">'+
+     '<path d="M-4 114Q-14 110-8 98" stroke="#d4af37" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+     '<path d="M-4 114H142Q160 114 162 98" stroke="#d4af37" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+     '<path d="M40 108V114M110 108V114" stroke="#d4af37" stroke-width="3"/>'+
+     '<path d="M96 80Q88 50 114 46Q140 50 132 80Z" fill="#a8421e"/><path d="M104 48Q114 40 124 48" stroke="#e8c547" stroke-width="3" fill="none"/>'+
+     '<rect x="28" y="62" width="24" height="18" rx="2" fill="#2fa66a"/><path d="M40 62V80M28 71H52" stroke="#ffe066" stroke-width="2.4"/>'+
+     '<rect x="56" y="68" width="17" height="12" rx="2" fill="#3b82f6"/><path d="M64.5 68V80" stroke="#fff" stroke-width="2"/>'+
+     '<path d="M62 80Q58 54 78 50Q96 54 92 80Z" fill="#d62839"/><path d="M64 70H92" stroke="#1d1d1d" stroke-width="3"/>'+
+     '<circle cx="77" cy="41" r="9" fill="#f4c9a5"/><path d="M68 43Q77 63 86 43Q82 50 77 50Q72 50 68 43Z" fill="#fff"/>'+
+     '<circle cx="74" cy="39" r="1.2" fill="#222"/><circle cx="80" cy="39" r="1.2" fill="#222"/>'+
+     '<path d="M67 37Q69 21 85 24Q96 26 98 35Q90 29 86 33Q78 29 67 37Z" fill="#d62839"/><rect x="66" y="34" width="22" height="6" rx="3" fill="#fff"/><circle cx="98" cy="34" r="4.2" fill="#fff"/>'+
+     '<path d="M66 62Q40 64 10 76" stroke="#b01022" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+     '<path d="M8 76L-30 80" stroke="#e8c547" stroke-width="1.6"/>'+
+          '<g fill="#fff"><circle class="sp" cx="175" cy="90" r="2.2"/><circle class="sp" cx="190" cy="100" r="1.6"/><circle class="sp" cx="205" cy="86" r="2"/><circle class="sp" cx="198" cy="110" r="1.4"/></g>'+
+   '</g></svg>';
+  function addSleigh(host){
+    if(!host || host.querySelector('.ny-sleigh')) return;
+    var d = document.createElement('div'); d.className='ny-sleigh'; d.setAttribute('aria-hidden','true'); d.innerHTML = sleighSVG;
+    host.appendChild(d);
+  }
+  addSleigh(document.getElementById('topBar'));
+  addSleigh(document.getElementById('splash'));
+
+  /* ---- Pastki bar ustidagi qor uyumi ---- */
+  var dr = document.createElement('div'); dr.id='nyDrift'; dr.setAttribute('aria-hidden','true'); document.body.appendChild(dr);
+  function placeDrift(){
+    var n = document.querySelector('.bottom-nav');
+    if(!n){ dr.style.display='none'; return; }
+    var cs = getComputedStyle(n), r = n.getBoundingClientRect();
+    if(cs.display==='none' || cs.visibility==='hidden' || !r.width){ dr.style.display='none'; return; }
+    dr.style.display='block'; dr.style.left=r.left+'px'; dr.style.width=r.width+'px'; dr.style.top=(r.top-13)+'px';
+  }
+  placeDrift(); setInterval(placeDrift, 700); window.addEventListener('resize', placeDrift);
 })();
 </script>
 </body>
